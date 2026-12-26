@@ -1,12 +1,14 @@
 # Gapdb
 
-Gapdb is a small, local coordination database for applications managed by software agents and large language models. It combines an in-memory key-value map, a single serialized writer, conditional mutations, an append-only write-ahead log (WAL), checksummed snapshots, and a Unix-domain socket protocol.
-
-The system is deliberately narrow. It is intended for leases, review state, workflow authority, integration decisions, and other local records whose correctness depends on compare-and-swap semantics and explicit durability. It is not intended to become a general-purpose database.
+<img src="https://raw.githubusercontent.com/open-kitty/.github/main/assets/repositories/gapdb/gapdb-readme-banner.png" alt="A bespectacled cat examines a brass record-stamping machine in a warm archive, with the title GapDB and the Open Kitty shield." width="100%">
 
 > **Project status: research capital, preserved in Open Kitty.** Gapdb is kept for its lessons on durable coordination: acknowledgements, leases and resource ownership, conditional updates, and recovery. It is **not adopted** by any Open Kitty project, **not maintained as a product**, and has **no consumer**. It receives no fixes, releases or support. Its MVP implementation and specification are complete and the native conformance suite passes; the planned replacement of an existing SQLite backend was never approved (see [Adoption boundary](#adoption-boundary)). Open Kitty prefers author-led stewardship: if the original author wishes to continue it, that is welcome.
 >
 > Gapdb was designed and built by **Lynn Cole** ([@LynnColeArt](https://github.com/LynnColeArt)) in the original Spec Kitty organisation; the Git history records who wrote what. The repository moved from `spec-kitty/gapdb` to [`open-kitty/gapdb`](https://github.com/open-kitty/gapdb) in December 2026.
+
+Gapdb is a small, local coordination database for applications managed by software agents and large language models. It combines an in-memory key-value map, a single serialized writer, conditional mutations, an append-only write-ahead log (WAL), checksummed snapshots, and a Unix-domain socket protocol.
+
+The system is deliberately narrow. It is intended for leases, review state, workflow authority, integration decisions, and other local records whose correctness depends on compare-and-swap semantics and explicit durability. It is not intended to become a general-purpose database.
 
 ## Abstract
 
@@ -395,3 +397,5 @@ Gapdb has passed its native portable-adapter scenarios. It has **not** yet been 
 Gapdb was created by Lynn Cole in the original Spec Kitty project. Open Kitty keeps it as research capital and does not claim that work as its own: the Spec Kitty, Inc. copyright notice stays in the licence, and the Git history remains the record of individual contributions.
 
 Gapdb is released under the [MIT License](LICENSE). The licence keeps the Spec Kitty, Inc. copyright notice and adds the Open Kitty Community for changes made since the move to Open Kitty.
+
+The banner at the top of this README is Open Kitty artwork by K3::Wayfarer, © the Open Kitty contributors, all rights reserved; it is not covered by the MIT License. It is kept in [open-kitty/.github](https://github.com/open-kitty/.github/tree/main/assets/repositories/gapdb), not in this repository, so that Go module downloads do not carry it. It shows what Gapdb studied; it does not mean the project is adopted, maintained or supported. The shield in it is the Open Kitty shield, by the Open Kitty contributors, CC BY 4.0; the licence covers the artwork, not the Open Kitty name or mark, and does not permit implying affiliation or endorsement (see [the artwork index](https://github.com/open-kitty/.github/blob/main/assets/README.md)).
