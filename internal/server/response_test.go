@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/spec-kitty/gapdb/gapdb"
-	"github.com/spec-kitty/gapdb/internal/protocol"
+	"github.com/open-kitty/gapdb/gapdb"
+	"github.com/open-kitty/gapdb/internal/protocol"
 )
 
 func TestEncodeResponseForFrameHandlesHardCeilingBeforePublication(t *testing.T) {

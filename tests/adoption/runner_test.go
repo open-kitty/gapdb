@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/spec-kitty/gapdb/gapdb"
-	"github.com/spec-kitty/gapdb/internal/protocol"
-	"github.com/spec-kitty/gapdb/internal/server"
-	"github.com/spec-kitty/gapdb/tests/adoption"
+	"github.com/open-kitty/gapdb/gapdb"
+	"github.com/open-kitty/gapdb/internal/protocol"
+	"github.com/open-kitty/gapdb/internal/server"
+	"github.com/open-kitty/gapdb/tests/adoption"
 )
 
 func TestGapdbAdapterPassesAllApplicableScenarios(t *testing.T) {

@@ -15,8 +15,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/spec-kitty/gapdb/gapdb"
-	"github.com/spec-kitty/gapdb/internal/protocol"
+	"github.com/open-kitty/gapdb/gapdb"
+	"github.com/open-kitty/gapdb/internal/protocol"
 )
 
 func runDataCommand(options globalOptions, command string, arguments []string, stdin io.Reader, stdout io.Writer) int {

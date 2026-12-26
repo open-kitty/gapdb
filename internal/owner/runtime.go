@@ -9,9 +9,9 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/spec-kitty/gapdb/internal/admin"
-	"github.com/spec-kitty/gapdb/internal/engine"
-	"github.com/spec-kitty/gapdb/internal/persist"
+	"github.com/open-kitty/gapdb/internal/admin"
+	"github.com/open-kitty/gapdb/internal/engine"
+	"github.com/open-kitty/gapdb/internal/persist"
 )
 
 type Runtime struct {

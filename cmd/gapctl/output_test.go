@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/spec-kitty/gapdb/gapdb"
+	"github.com/open-kitty/gapdb/gapdb"
 )
 
 type failRead struct{}

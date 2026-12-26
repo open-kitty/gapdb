@@ -4,7 +4,9 @@ Gapdb is a small, local coordination database for applications managed by softwa
 
 The system is deliberately narrow. It is intended for leases, review state, workflow authority, integration decisions, and other local records whose correctness depends on compare-and-swap semantics and explicit durability. It is not intended to become a general-purpose database.
 
-> **Project status:** Gapdb's MVP implementation and specification are complete. The native conformance suite passes; adoption as a replacement for an existing SQLite backend remains intentionally unapproved until the external adapter comparison and human sign-off are complete.
+> **Project status: research capital, preserved in Open Kitty.** Gapdb is kept for its lessons on durable coordination: acknowledgements, leases and resource ownership, conditional updates, and recovery. It is **not adopted** by any Open Kitty project, **not maintained as a product**, and has **no consumer**. It receives no fixes, releases or support. Its MVP implementation and specification are complete and the native conformance suite passes; the planned replacement of an existing SQLite backend was never approved (see [Adoption boundary](#adoption-boundary)). Open Kitty prefers author-led stewardship: if the original author wishes to continue it, that is welcome.
+>
+> Gapdb was designed and built by **Lynn Cole** ([@LynnColeArt](https://github.com/LynnColeArt)) in the original Spec Kitty organisation; the Git history records who wrote what. The repository moved from `spec-kitty/gapdb` to [`open-kitty/gapdb`](https://github.com/open-kitty/gapdb) in December 2026.
 
 ## Abstract
 
@@ -195,7 +197,7 @@ No C compiler is required for the normal build.
 ## Build from source
 
 ```bash
-git clone https://github.com/spec-kitty/gapdb.git
+git clone https://github.com/open-kitty/gapdb.git
 cd gapdb
 go mod verify
 go test ./...
@@ -213,9 +215,11 @@ The two binaries are:
 ## Install with Go
 
 ```bash
-go install github.com/spec-kitty/gapdb/cmd/gapdbd@latest
-go install github.com/spec-kitty/gapdb/cmd/gapctl@latest
+go install github.com/open-kitty/gapdb/cmd/gapdbd@latest
+go install github.com/open-kitty/gapdb/cmd/gapctl@latest
 ```
+
+The module path was `github.com/spec-kitty/gapdb` until December 2026; it is now `github.com/open-kitty/gapdb`. Evidence recorded before the move, under [`docs/evidence/`](docs/evidence/), keeps the old path.
 
 Go installs binaries into `GOBIN`, or into the Go bin directory reported by `go env GOPATH` when `GOBIN` is unset. Add that directory to your executable search path if necessary.
 
@@ -295,7 +299,7 @@ import (
 	"log"
 	"time"
 
-	gap "github.com/spec-kitty/gapdb/gapdb"
+	gap "github.com/open-kitty/gapdb/gapdb"
 )
 
 func main() {
@@ -386,6 +390,8 @@ Gapdb has passed its native portable-adapter scenarios. It has **not** yet been 
 - [`kitty-specs/gapdb-mvp-01M0Q8K6/mission-review-report.md`](kitty-specs/gapdb-mvp-01M0Q8K6/mission-review-report.md) — post-implementation fidelity review
 - [`kitty-specs/gapdb-mvp-01M0Q8K6/spec-kitty-workarounds.md`](kitty-specs/gapdb-mvp-01M0Q8K6/spec-kitty-workarounds.md) — workflow-tool issues encountered during development
 
-## License
+## Credits and license
 
-Gapdb is released under the [MIT License](LICENSE).
+Gapdb was created by Lynn Cole in the original Spec Kitty project. Open Kitty keeps it as research capital and does not claim that work as its own: the Spec Kitty, Inc. copyright notice stays in the licence, and the Git history remains the record of individual contributions.
+
+Gapdb is released under the [MIT License](LICENSE). The licence keeps the Spec Kitty, Inc. copyright notice and adds the Open Kitty Community for changes made since the move to Open Kitty.
