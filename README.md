@@ -1,6 +1,6 @@
 # Gapdb
 
-<img src="https://raw.githubusercontent.com/open-kitty/.github/main/assets/repositories/gapdb/gapdb-readme-banner.png" alt="A bespectacled cat examines a brass record-stamping machine in a warm archive, with the title GapDB and the Open Kitty shield." width="100%">
+<img src="https://raw.githubusercontent.com/open-kitty/.github/c8f838900c25658bb35795530a994ce79be092a5/assets/repositories/gapdb/gapdb-readme-banner.png" alt="A bespectacled cat examines a brass record-stamping machine in a warm archive, with the title GapDB and the Open Kitty shield." width="100%">
 
 > **Project status: research capital, preserved in Open Kitty.** Gapdb is kept for its lessons on durable coordination: acknowledgements, leases and resource ownership, conditional updates, and recovery. It is **not adopted** by any Open Kitty project, **not maintained as a product**, and has **no consumer**. It receives no fixes, releases or support. Its MVP implementation and specification are complete and the native conformance suite passes; the planned replacement of an existing SQLite backend was never approved (see [Adoption boundary](#adoption-boundary)). Open Kitty prefers author-led stewardship: if the original author wishes to continue it, that is welcome.
 >
