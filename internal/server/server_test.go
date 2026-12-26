@@ -82,7 +82,7 @@ func TestRecoverySnapshotUsesBinarySuccessAndStructuredStaleFailure(t *testing.T
 		t.Fatal(err)
 	}
 	request := gapdb.RecoverySnapshotRequest{Prefix: "spk/v2/", ExpectedRevision: status.CurrentRevision, MaxRecords: 2, MaxBytes: 4096}
-	result, err := client.ReadRecoverySnapshot(t.Context(), request)
+	result, err := readRecoverySnapshotRetryingBusy(t, client, request)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -91,19 +91,36 @@ func TestRecoverySnapshotUsesBinarySuccessAndStructuredStaleFailure(t *testing.T
 	}
 
 	request.ExpectedRevision--
-	if _, err := client.ReadRecoverySnapshot(t.Context(), request); !errors.Is(err, &gapdb.Error{Code: gapdb.CodeScanStale}) {
+	if _, err := readRecoverySnapshotRetryingBusy(t, client, request); !errors.Is(err, &gapdb.Error{Code: gapdb.CodeScanStale}) {
 		t.Fatalf("stale snapshot = %v", err)
 	}
 
 	tiny := request
 	tiny.ExpectedRevision = status.CurrentRevision
 	tiny.MaxBytes = 1
-	if _, err := client.ReadRecoverySnapshot(t.Context(), tiny); !errors.Is(err, &gapdb.Error{Code: gapdb.CodeFrameTooLarge}) {
+	if _, err := readRecoverySnapshotRetryingBusy(t, client, tiny); !errors.Is(err, &gapdb.Error{Code: gapdb.CodeFrameTooLarge}) {
 		t.Fatalf("tiny bounded snapshot = %v, want FRAME_TOO_LARGE", err)
 	}
 	tiny.ExpectedRevision--
-	if _, err := client.ReadRecoverySnapshot(t.Context(), tiny); !errors.Is(err, &gapdb.Error{Code: gapdb.CodeScanStale}) {
+	if _, err := readRecoverySnapshotRetryingBusy(t, client, tiny); !errors.Is(err, &gapdb.Error{Code: gapdb.CodeScanStale}) {
 		t.Fatalf("tiny stale snapshot = %v, want SCAN_STALE", err)
+	}
+}
+
+// readRecoverySnapshotRetryingBusy retries while the server reports
+// SERVER_BUSY. Each ReadRecoverySnapshot dials a new connection, and the server
+// frees its single recovery-snapshot slot only after writing the previous
+// response, so a quick follow-up request can still find the slot taken. The
+// server marks that error RetryImmediate.
+func readRecoverySnapshotRetryingBusy(t *testing.T, client *gapdb.Client, request gapdb.RecoverySnapshotRequest) (gapdb.RecoverySnapshotResult, error) {
+	t.Helper()
+	deadline := time.Now().Add(time.Second)
+	for {
+		result, err := client.ReadRecoverySnapshot(t.Context(), request)
+		if !errors.Is(err, &gapdb.Error{Code: gapdb.CodeServerBusy}) || time.Now().After(deadline) {
+			return result, err
+		}
+		time.Sleep(time.Millisecond)
 	}
 }
 
