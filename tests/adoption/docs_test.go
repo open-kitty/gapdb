@@ -13,7 +13,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/spec-kitty/gapdb/tests/adoption"
+	"github.com/open-kitty/gapdb/tests/adoption"
 )
 
 const (

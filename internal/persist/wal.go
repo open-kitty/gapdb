@@ -12,8 +12,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/spec-kitty/gapdb/gapdb"
-	"github.com/spec-kitty/gapdb/internal/faultfs"
+	"github.com/open-kitty/gapdb/gapdb"
+	"github.com/open-kitty/gapdb/internal/faultfs"
 )
 
 const (

@@ -1,4 +1,4 @@
-module github.com/spec-kitty/gapdb
+module github.com/open-kitty/gapdb
 
 go 1.26
 

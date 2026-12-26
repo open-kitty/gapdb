@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/spec-kitty/gapdb/gapdb"
-	"github.com/spec-kitty/gapdb/internal/clock"
+	"github.com/open-kitty/gapdb/gapdb"
+	"github.com/open-kitty/gapdb/internal/clock"
 )
 
 func receiveEvent(t *testing.T, watch *WatchSubscription) gapdb.ChangeEvent {

@@ -5,7 +5,7 @@ import (
 	"io"
 	"math"
 
-	"github.com/spec-kitty/gapdb/gapdb"
+	"github.com/open-kitty/gapdb/gapdb"
 )
 
 const framePrefixBytes = 4

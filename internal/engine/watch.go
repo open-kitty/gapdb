@@ -5,7 +5,7 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/spec-kitty/gapdb/gapdb"
+	"github.com/open-kitty/gapdb/gapdb"
 )
 
 type WatchSubscription struct {

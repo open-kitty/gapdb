@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/spec-kitty/gapdb/gapdb"
+	"github.com/open-kitty/gapdb/gapdb"
 )
 
 type daemon struct {

@@ -3,7 +3,7 @@ package admin
 import (
 	"errors"
 
-	"github.com/spec-kitty/gapdb/gapdb"
+	"github.com/open-kitty/gapdb/gapdb"
 )
 
 // RunningView is a bounded model-friendly administrative status surface.

@@ -3,8 +3,8 @@ package engine
 import (
 	"sync"
 
-	"github.com/spec-kitty/gapdb/gapdb"
-	"github.com/spec-kitty/gapdb/internal/persist"
+	"github.com/open-kitty/gapdb/gapdb"
+	"github.com/open-kitty/gapdb/internal/persist"
 )
 
 // RevisionAllocator supplies values from storage-reserved ranges. The writer is

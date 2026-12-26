@@ -3,7 +3,7 @@ package protocol
 import (
 	"fmt"
 
-	"github.com/spec-kitty/gapdb/gapdb"
+	"github.com/open-kitty/gapdb/gapdb"
 )
 
 func invalidProtocol(field, reason string, cause error) error {

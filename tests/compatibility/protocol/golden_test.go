@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/spec-kitty/gapdb/gapdb"
-	wire "github.com/spec-kitty/gapdb/internal/protocol"
+	"github.com/open-kitty/gapdb/gapdb"
+	wire "github.com/open-kitty/gapdb/internal/protocol"
 )
 
 func TestRequestGoldenFixtures(t *testing.T) {

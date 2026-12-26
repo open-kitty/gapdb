@@ -7,7 +7,7 @@ import (
 	"io"
 	"time"
 
-	"github.com/spec-kitty/gapdb/gapdb"
+	"github.com/open-kitty/gapdb/gapdb"
 )
 
 const schemaVersion = 1

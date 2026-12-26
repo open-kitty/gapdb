@@ -7,12 +7,12 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/spec-kitty/gapdb/gapdb"
-	"github.com/spec-kitty/gapdb/internal/admin"
-	"github.com/spec-kitty/gapdb/internal/engine"
-	"github.com/spec-kitty/gapdb/internal/faultfs"
-	"github.com/spec-kitty/gapdb/internal/owner"
-	"github.com/spec-kitty/gapdb/internal/persist"
+	"github.com/open-kitty/gapdb/gapdb"
+	"github.com/open-kitty/gapdb/internal/admin"
+	"github.com/open-kitty/gapdb/internal/engine"
+	"github.com/open-kitty/gapdb/internal/faultfs"
+	"github.com/open-kitty/gapdb/internal/owner"
+	"github.com/open-kitty/gapdb/internal/persist"
 )
 
 type logStub struct {

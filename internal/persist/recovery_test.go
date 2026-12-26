@@ -12,9 +12,9 @@ import (
 	"testing"
 	"testing/iotest"
 
-	"github.com/spec-kitty/gapdb/gapdb"
-	"github.com/spec-kitty/gapdb/internal/faultfs"
-	wire "github.com/spec-kitty/gapdb/internal/protocol"
+	"github.com/open-kitty/gapdb/gapdb"
+	"github.com/open-kitty/gapdb/internal/faultfs"
+	wire "github.com/open-kitty/gapdb/internal/protocol"
 )
 
 func TestRecoverWALTornTailAtEveryByte(t *testing.T) {
